@@ -4,7 +4,7 @@ Idiomatic .NET over the C ABI. Construct a `Shazam` from a JSON spec, then drive
 with `Command(json) -> json` — `index` first, then `match`.
 
 ```bash
-dotnet add package WickraShazam
+dotnet add package Wickra.Shazam
 ```
 
 ```csharp

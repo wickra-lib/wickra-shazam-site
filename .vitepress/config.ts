@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { applySeo, productSite, sitemapItems } from './seo'
 import wasm from 'vite-plugin-wasm'
 import topLevelAwait from 'vite-plugin-top-level-await'
 
@@ -29,24 +30,28 @@ const structuredData = {
       operatingSystem: 'Windows, macOS, Linux, WebAssembly',
       programmingLanguage: ['Rust', 'Python', 'JavaScript', 'WebAssembly', 'C', 'C++', 'C#', 'Go', 'Java', 'R'],
       description:
-        "Match an asset's current microstructure fingerprint against its entire history — cosine, Euclidean or DTW similarity, in ten languages. Built on the Wickra core.",
+        "Match an asset's current microstructure fingerprint against its entire history — cosine, Euclidean or DTW similarity, in ten languages.",
       license: 'https://github.com/wickra-lib/wickra-shazam#license',
       publisher: { '@id': 'https://shazam.wickra.org/#organization' },
     },
   ],
 }
 
+// Per-page canonical, title, description, og/twitter tags and JSON-LD; thin
+// API/security/privacy pages leave the index. See seo.ts.
+const SEO = productSite('https://shazam.wickra.org', 'Wickra Shazam')
+
 export default defineConfig({
   title: 'Wickra Shazam',
   description:
-    "Match an asset's current microstructure fingerprint against its entire history — cosine, Euclidean or DTW similarity, in ten languages. Built on the Wickra core.",
+    "Match an asset's current microstructure fingerprint against its entire history — cosine, Euclidean or DTW similarity, in ten languages.",
   lang: 'en-US',
   cleanUrls: true,
 
   // Served at the domain root (shazam.wickra.org via Cloudflare Pages).
   base: '/',
 
-  sitemap: { hostname: 'https://shazam.wickra.org' },
+  sitemap: { hostname: 'https://shazam.wickra.org', transformItems: sitemapItems },
 
   // README.md is repo documentation, not a site page — keep it out of the build.
   srcExclude: ['README.md'],
@@ -60,34 +65,24 @@ export default defineConfig({
     ['link', { rel: 'manifest', href: '/site.webmanifest' }],
     ['meta', { name: 'theme-color', content: '#0ea5e9' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Wickra Shazam — match the moment against history' }],
-    [
-      'meta',
-      {
-        property: 'og:description',
-        content:
-          "Match an asset's current microstructure fingerprint against its entire history under cosine, Euclidean or DTW similarity, in ten languages, deterministic and byte-identical across every binding.",
-      },
-    ],
-    ['meta', { property: 'og:image', content: 'https://shazam.wickra.org/og-banner.webp' }],
+    ['meta', { property: 'og:image', content: 'https://shazam.wickra.org/og-card.jpg' }],
+    ['meta', { property: 'og:image:type', content: 'image/jpeg' }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'Wickra Shazam — Match the moment against history.' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://shazam.wickra.org/og-banner.webp' }],
+    ['meta', { name: 'twitter:image', content: 'https://shazam.wickra.org/og-card.jpg' }],
+    ['meta', { name: 'twitter:image:alt', content: 'Wickra Shazam — Match the moment against history.' }],
     ['script', { type: 'application/ld+json' }, JSON.stringify(structuredData)],
   ],
 
-  transformPageData(pageData) {
-    const path = pageData.relativePath.replace(/(?:index)?\.md$/, '')
-    const canonical = `https://shazam.wickra.org/${path}`
-    pageData.frontmatter.head ??= []
-    pageData.frontmatter.head.push(
-      ['link', { rel: 'canonical', href: canonical }],
-      ['meta', { property: 'og:url', content: canonical }],
-    )
+  transformPageData(pageData, ctx) {
+    applySeo(pageData, ctx, SEO)
   },
 
   themeConfig: {
     siteTitle: 'Wickra Shazam',
-    logo: { src: '/wickra-mark.svg', alt: 'Wickra Shazam' },
+    logo: { src: '/wickra-mark.svg', alt: 'Wickra Shazam', width: 30, height: 30 },
     logoLink: 'https://wickra.org/',
 
     nav: [
@@ -98,15 +93,15 @@ export default defineConfig({
       {
         text: 'API',
         items: [
-          { text: 'Rust', link: '/api/rust' },
-          { text: 'Python', link: '/api/python' },
-          { text: 'Node', link: '/api/node' },
-          { text: 'WASM', link: '/api/wasm' },
-          { text: 'C', link: '/api/c' },
-          { text: 'C#', link: '/api/csharp' },
-          { text: 'Go', link: '/api/go' },
-          { text: 'Java', link: '/api/java' },
-          { text: 'R', link: '/api/r' },
+          { text: 'Rust API', link: '/api/rust' },
+          { text: 'Python API', link: '/api/python' },
+          { text: 'Node API', link: '/api/node' },
+          { text: 'WASM API', link: '/api/wasm' },
+          { text: 'C API', link: '/api/c' },
+          { text: 'C# API', link: '/api/csharp' },
+          { text: 'Go API', link: '/api/go' },
+          { text: 'Java API', link: '/api/java' },
+          { text: 'R API', link: '/api/r' },
         ],
       },
       { text: 'GitHub', link: 'https://github.com/wickra-lib/wickra-shazam' },
@@ -198,15 +193,15 @@ export default defineConfig({
         {
           text: 'Bindings',
           items: [
-            { text: 'Rust', link: '/api/rust' },
-            { text: 'Python', link: '/api/python' },
-            { text: 'Node', link: '/api/node' },
-            { text: 'WASM', link: '/api/wasm' },
-            { text: 'C', link: '/api/c' },
-            { text: 'C#', link: '/api/csharp' },
-            { text: 'Go', link: '/api/go' },
-            { text: 'Java', link: '/api/java' },
-            { text: 'R', link: '/api/r' },
+            { text: 'Rust API', link: '/api/rust' },
+            { text: 'Python API', link: '/api/python' },
+            { text: 'Node API', link: '/api/node' },
+            { text: 'WASM API', link: '/api/wasm' },
+            { text: 'C API', link: '/api/c' },
+            { text: 'C# API', link: '/api/csharp' },
+            { text: 'Go API', link: '/api/go' },
+            { text: 'Java API', link: '/api/java' },
+            { text: 'R API', link: '/api/r' },
           ],
         },
       ],
@@ -222,6 +217,9 @@ export default defineConfig({
   },
 
   markdown: {
+    // No permalink anchor in the H1: its zero-width-space symbol became part of
+    // the heading text that search engines read.
+    anchor: { level: [2, 3, 4, 5, 6] },
     theme: { light: 'github-light', dark: 'github-dark' },
     lineNumbers: false,
   },
