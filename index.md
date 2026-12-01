@@ -1,15 +1,17 @@
 ---
 layout: home
-title: Wickra Shazam — match an asset's microstructure fingerprint against its history
+title: "Wickra Shazam — match market microstructure against history"
 titleTemplate: false
 
 hero:
-  name: "Wickra Shazam"
+  name: "Wickra Shazam "
   text: "Match the moment against history."
   tagline: "Turn an asset's whole history into a rolling index of microstructure fingerprints, then match the current one against it — \"that's the May-2021 crash setup\". Pattern recognition over the full feature space, not price alone."
   image:
     src: /wickra-mark.svg
     alt: Wickra Shazam
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -49,7 +51,7 @@ const installTabs = [
   { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-shazam' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-shazam-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-shazam/releases' },
-  { label: 'C#',     lang: 'bash', code: 'dotnet add package WickraShazam' },
+  { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Shazam' },
   { label: 'Go',     lang: 'bash', code: 'go get github.com/wickra-lib/wickra-shazam-go' },
   { label: 'Java',   lang: 'xml',  code: '<!-- Maven Central -->\n<dependency>\n  <groupId>org.wickra</groupId>\n  <artifactId>wickra-shazam</artifactId>\n  <version>0.2.3</version>\n</dependency>' },
   { label: 'R',      lang: 'r',    code: 'install.packages("wickrashazam", repos = "https://wickra-lib.r-universe.dev")' },
