@@ -3,13 +3,7 @@ title: Benchmarks
 description: "Shazam's cost splits in two: indexing — folding an asset's whole history into a rolling fingerprint at every bar — and matching — computing one current fingerprint and finding…"
 ---
 
-# Benchmarks
-
-::: tip Looking for the indicator library's numbers?
-This page is about Wickra Shazam. Wickra's own indicator benchmarks — the
-comparison against TA-Lib, talipp, pandas-ta and the other Rust TA crates —
-live at [wickra.org](https://wickra.org/benchmarks).
-:::
+# Wickra Shazam benchmarks
 
 Shazam's cost splits in two: **indexing** — folding an asset's whole history into
 a rolling fingerprint at every bar — and **matching** — computing one current
@@ -20,7 +14,7 @@ and the metric.
 
 ## What is measured
 
-The `shazam-bench` crate (criterion) covers:
+`shazam-bench` times the two halves separately:
 
 - **index** — building the `FingerprintIndex` over a history of N bars.
 - **match** — one `match_current` over an index of N fingerprints for a fixed `k`.
@@ -79,5 +73,3 @@ a 100k-fingerprint index is single-digit milliseconds for the flat metrics.
 These figures bound shazam's own index + match overhead only. End-to-end time in
 a real run also depends on loading the history from disk or a live feed, which
 these in-process benchmarks do not capture.
-
-The numbers above are the ones in the repository's [`BENCHMARKS.md`](https://github.com/wickra-lib/wickra-shazam/blob/main/BENCHMARKS.md), measured with the commands it names.

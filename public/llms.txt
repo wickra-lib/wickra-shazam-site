@@ -17,7 +17,6 @@ Wickra Shazam builds a fingerprint from the full Wickra feature space — indica
 
 ## Pages
 
-- [Demo](https://shazam.wickra.org/demo): the indicator core running in the browser.
 - [Benchmarks](https://shazam.wickra.org/benchmarks): measured cost, with the commands that reproduce it.
 - [About](https://shazam.wickra.org/about): what it is, who it is for, how it is built.
 - [Wickra Shazam for Rust](https://shazam.wickra.org/api/rust): install line and a first example.

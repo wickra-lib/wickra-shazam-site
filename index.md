@@ -41,7 +41,7 @@ features:
     details: A FingerprintSpec is an ordered feature list plus a window, a normalize mode and a metric. Because it is data, the exact same spec crosses the C ABI and WASM unchanged.
   - icon: 🌐
     title: 10 languages
-    details: "The core is a JSON-over-C-ABI data API (Shazam::command) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R, plus a command-line reference consumer."
+    details: "index a history, label the moments you know by name, match the present: three JSON commands to Shazam::command, the same from every binding, and a CLI that runs them over a CSV file."
 ---
 
 <script setup>
@@ -148,5 +148,5 @@ are drawn from the same typed feature space that
 [`wickra-core`](https://github.com/wickra-lib/wickra) computes, so a match reasons over
 exactly the numbers a backtest or a live chart would see.
 
-> Wickra Shazam is a software library, not a trading system, and gives no financial
-> advice — use at your own risk.
+> A close match is a resemblance measured by one metric, not a prediction.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
