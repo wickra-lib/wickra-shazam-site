@@ -48,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-shazam' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-shazam' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-shazam' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-shazam-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-shazam-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-shazam/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Shazam' },

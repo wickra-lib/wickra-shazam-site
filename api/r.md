@@ -11,13 +11,17 @@ install.packages("wickrashazam", repos = "https://wickra-lib.r-universe.dev")
 library(wickrashazam)
 
 spec <- '{"features":[{"kind":"price","field":"close"}],
-  "window":10,"metric":"euclid"}'
+  "window":1,"metric":"euclid"}'
 
 shazam <- wkshzm_new(spec)
-wkshzm_command(shazam, '{"cmd":"index","history":[]}')
-response <- wkshzm_command(shazam, '{"cmd":"match","current":[],"k":5}')
+invisible(wkshzm_command(shazam, '{"cmd":"index","history":[
+  {"time":1,"open":100,"high":100,"low":100,"close":100,"volume":1},
+  {"time":2,"open":70,"high":70,"low":70,"close":70,"volume":1},
+  {"time":3,"open":90,"high":90,"low":90,"close":90,"volume":1}]}'))
+response <- wkshzm_command(shazam, '{"cmd":"match","k":1,"current":[
+  {"time":4,"open":71,"high":71,"low":71,"close":71,"volume":1}]}')
 cat("wickra-shazam", wkshzm_version(), "\n")
-cat(response, "\n")
+cat(response, "\n")   # ts 2, similarity 0.5
 ```
 
 ## More

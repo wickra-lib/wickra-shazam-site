@@ -19,13 +19,19 @@ public final class Match {
     public static void main(String[] args) {
         String spec = """
             {"features":[{"kind":"price","field":"close"}],
-             "window":10,"metric":"euclid"}""";
+             "window":1,"metric":"euclid"}""";
 
         try (Shazam shazam = new Shazam(spec)) {
-            shazam.command("{\"cmd\":\"index\",\"history\":[]}");
-            String response = shazam.command("{\"cmd\":\"match\",\"current\":[],\"k\":5}");
+            shazam.command("""
+                {"cmd":"index","history":[
+                  {"time":1,"open":100,"high":100,"low":100,"close":100,"volume":1},
+                  {"time":2,"open":70,"high":70,"low":70,"close":70,"volume":1},
+                  {"time":3,"open":90,"high":90,"low":90,"close":90,"volume":1}]}""");
+            String response = shazam.command("""
+                {"cmd":"match","k":1,"current":[
+                  {"time":4,"open":71,"high":71,"low":71,"close":71,"volume":1}]}""");
             System.out.println("wickra-shazam " + Shazam.version());
-            System.out.println(response);
+            System.out.println(response);   // ts 2, similarity 0.5
         }
     }
 }
