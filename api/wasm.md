@@ -5,13 +5,12 @@ A `wasm-bindgen` build for the browser and other WebAssembly runtimes. The same
 path that produces byte-identical output to the parallel build.
 
 ```bash
-npm install wickra-shazam-wasm
+npm install wickra-shazam-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 ```javascript
-import init, { Shazam } from 'wickra-shazam-wasm'
-
-await init()
+import { Shazam } from 'wickra-shazam-wasm'
 
 const spec = JSON.stringify({
   features: [{ kind: 'price', field: 'close' }],
