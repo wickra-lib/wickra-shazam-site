@@ -8,7 +8,7 @@ drive it with `command(json) -> json` — `index` first, then `match`.
 <dependency>
   <groupId>org.wickra</groupId>
   <artifactId>wickra-shazam</artifactId>
-  <version>0.2.3</version>
+  <version>0.2.4</version>
 </dependency>
 ```
 
