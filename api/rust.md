@@ -4,11 +4,11 @@ The native crate. Build a rolling index over a history with `build_index`, then 
 the most similar historical windows with `match_index`.
 
 ```bash
-cargo add wickra-shazam
+cargo add wickra-shazam-core
 ```
 
 ```rust
-use shazam_core::{build_index, match_index, Candle, FingerprintSpec};
+use wickra_shazam_core::{build_index, match_index, Candle, FingerprintSpec};
 
 const SPEC: &str = r#"{
     "features": [{"kind": "indicator", "name": "Rsi", "params": [14]},

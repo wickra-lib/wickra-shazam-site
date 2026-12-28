@@ -1,15 +1,17 @@
 ---
 layout: home
-title: Wickra Shazam — match an asset's microstructure fingerprint against its history
+title: "Wickra Shazam — match market microstructure against history"
 titleTemplate: false
 
 hero:
-  name: "Wickra Shazam"
+  name: "Wickra Shazam "
   text: "Match the moment against history."
   tagline: "Turn an asset's whole history into a rolling index of microstructure fingerprints, then match the current one against it — \"that's the May-2021 crash setup\". Pattern recognition over the full feature space, not price alone."
   image:
     src: /wickra-mark.svg
     alt: Wickra Shazam
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -39,17 +41,17 @@ features:
     details: A FingerprintSpec is an ordered feature list plus a window, a normalize mode and a metric. Because it is data, the exact same spec crosses the C ABI and WASM unchanged.
   - icon: 🌐
     title: 10 languages
-    details: "The core is a JSON-over-C-ABI data API (Shazam::command) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R, plus a command-line reference consumer."
+    details: "index a history, label the moments you know by name, match the present: three JSON commands to Shazam::command, the same from every binding, and a CLI that runs them over a CSV file."
 ---
 
 <script setup>
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-shazam' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-shazam' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-shazam' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-shazam-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-shazam-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-shazam/releases' },
-  { label: 'C#',     lang: 'bash', code: 'dotnet add package WickraShazam' },
+  { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Shazam' },
   { label: 'Go',     lang: 'bash', code: 'go get github.com/wickra-lib/wickra-shazam-go' },
   { label: 'Java',   lang: 'xml',  code: '<!-- Maven Central -->\n<dependency>\n  <groupId>org.wickra</groupId>\n  <artifactId>wickra-shazam</artifactId>\n  <version>0.2.4</version>\n</dependency>' },
   { label: 'R',      lang: 'r',    code: 'install.packages("wickrashazam", repos = "https://wickra-lib.r-universe.dev")' },
@@ -146,5 +148,5 @@ are drawn from the same typed feature space that
 [`wickra-core`](https://github.com/wickra-lib/wickra) computes, so a match reasons over
 exactly the numbers a backtest or a live chart would see.
 
-> Wickra Shazam is a software library, not a trading system, and gives no financial
-> advice — use at your own risk.
+> A close match is a resemblance measured by one metric, not a prediction.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

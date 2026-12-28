@@ -31,12 +31,12 @@ same match is available in every language and byte-for-byte identical.
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved, free for
-any use including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-shazam).
+The index, the three metrics and the CLI that matches a CSV history are in
+[wickra-lib/wickra-shazam](https://github.com/wickra-lib/wickra-shazam). License:
+[MIT](https://github.com/wickra-lib/wickra-shazam/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-shazam/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Shazam is a software library, **not** a trading system, and is provided
-**as-is with no warranty**. It matches fingerprints and names regimes; it does not
-give financial advice. Use it at your own risk.
+A match says the past looked like this once. What followed then need not follow now.
+The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
